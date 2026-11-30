@@ -4,13 +4,13 @@ API REST em **Node.js + Express 5** que integra os conceitos do semestre: **CRUD
 
 | | |
 | --- | --- |
-| 🌐 **API em produção** | https://api-projeto-final-45mx.onrender.com |
-| 📖 **Swagger (produção)** | https://api-projeto-final-45mx.onrender.com/api-docs |
-| 🧪 **Coleção de testes** | [`docs/postman/`](docs/postman) (Postman/Insomnia) · [`api.http`](api.http) (já aponta para a nuvem) |
-| 🖼️ **Evidências (prints)** | [`docs/evidencias/`](docs/evidencias) · [galeria abaixo](#evidências-de-funcionamento) |
-| 🎤 **Roteiro da apresentação** | [`docs/APRESENTACAO.md`](docs/APRESENTACAO.md) |
+| **API em produção** | https://api-projeto-final-45mx.onrender.com |
+| **Swagger (produção)** | https://api-projeto-final-45mx.onrender.com/api-docs |
+| **Coleção de testes** | [`docs/postman/`](docs/postman) (Postman/Insomnia) · [`api.http`](api.http) (já aponta para a nuvem) |
+| **Evidências (prints)** | [`docs/evidencias/`](docs/evidencias) · [galeria abaixo](#evidências-de-funcionamento) |
+| **Roteiro da apresentação** | [`docs/APRESENTACAO.md`](docs/APRESENTACAO.md) |
 
-> ⏱️ **Plano gratuito da nuvem:** a API "dorme" após ~15 min sem uso e a **primeira requisição pode levar de 30 a 60 s**. Abra `/health` alguns minutos antes de testar ou apresentar.
+> **Plano gratuito da nuvem:** a API "dorme" após ~15 min sem uso e a **primeira requisição pode levar de 30 a 60 s**. Abra `/health` alguns minutos antes de testar ou apresentar.
 
 ![Swagger UI da API](docs/evidencias/15-swagger-ui.png)
 
@@ -105,7 +105,7 @@ Resposta: `data` (itens) + `meta` (`totalItems`, `itemsPerPage`, `currentPage`, 
 
 Capturas feitas **contra a API em execução** (senhas mascaradas e tokens truncados). Todas as imagens estão em [`docs/evidencias/`](docs/evidencias).
 
-### ✔ Fluxos de sucesso
+### Fluxos de sucesso
 
 | Cadastro (201) | Login com token (200) | Rota protegida (200) |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Capturas feitas **contra a API em execução** (senhas mascaradas e tokens trunc
 | --- | --- | --- |
 | ![](docs/evidencias/04-criar-produto-201.png) | ![](docs/evidencias/05-listagem-paginacao-filtros-200.png) | ![](docs/evidencias/06-atualizar-produto-200.png) |
 
-### ✖ Erros esperados (tratamento global funcionando)
+### Erros esperados (tratamento global funcionando)
 
 | Sem token (401) | Perfil errado (403) | Dados inválidos (400) |
 | --- | --- | --- |
@@ -129,13 +129,13 @@ Capturas feitas **contra a API em execução** (senhas mascaradas e tokens trunc
 | --- | --- |
 | ![](docs/evidencias/13-token-invalido-401.png) | ![](docs/evidencias/14-admin-exclui-204.png) |
 
-### 🧪 Testes automatizados e coleção Postman
+### Testes automatizados e coleção Postman
 
 | `npm test` (45 testes) | Coleção no Newman (27 req., 103 asserções) |
 | --- | --- |
 | ![](docs/evidencias/16-testes-automatizados.png) | ![](docs/evidencias/17-colecao-postman-newman.png) |
 
-### 🌐 API em produção (Render)
+### API em produção (Render)
 
 Respostas reais da URL pública e o Swagger publicado:
 
@@ -173,13 +173,13 @@ Em [`docs/postman/`](docs/postman):
 
 ### Segredos e configuração
 
-- ✅ `JWT_SECRET` e a senha do admin vêm **só de variáveis de ambiente**. O `.env` está no `.gitignore`; no Git há apenas o `.env.example` com valores de exemplo (`troque-...`).
-- ✅ **Nenhuma senha fixa no repositório** (nem a do admin): no `npm start` ela é gerada aleatoriamente; na nuvem é informada no painel.
-- ✅ A API **recusa iniciar** com `JWT_SECRET` ausente/curto/de exemplo ou com `ADMIN_PASSWORD` fraca.
-- ✅ **Varredura automática** (teste "Nenhum segredo no repositório"): procura JWT completo, segredo hexadecimal longo, senha fixa e confere o `.gitignore`.
-- ✅ Hash de senha e hash de verificação nunca saem pela API (`usuarioPublico()` é uma lista de campos *permitidos*).
-- ✅ Dependências de produção: `npm audit --omit=dev` → **0 vulnerabilidades**. (O `newman` é só ferramenta de teste, `devDependency`, e não vai para o deploy.)
-- ✅ Banco de dados: o projeto usa repositórios em memória, então **não há credenciais de banco**. Se um banco for adicionado, a `DATABASE_URL` seguiria o mesmo padrão (variável de ambiente).
+- `JWT_SECRET` e a senha do admin vêm **só de variáveis de ambiente**. O `.env` está no `.gitignore`; no Git há apenas o `.env.example` com valores de exemplo (`troque-...`).
+- **Nenhuma senha fixa no repositório** (nem a do admin): no `npm start` ela é gerada aleatoriamente; na nuvem é informada no painel.
+- A API **recusa iniciar** com `JWT_SECRET` ausente/curto/de exemplo ou com `ADMIN_PASSWORD` fraca.
+- **Varredura automática** (teste "Nenhum segredo no repositório"): procura JWT completo, segredo hexadecimal longo, senha fixa e confere o `.gitignore`.
+- Hash de senha e hash de verificação nunca saem pela API (`usuarioPublico()` é uma lista de campos *permitidos*).
+- Dependências de produção: `npm audit --omit=dev` → **0 vulnerabilidades**. (O `newman` é só ferramenta de teste, `devDependency`, e não vai para o deploy.)
+- Banco de dados: o projeto usa repositórios em memória, então **não há credenciais de banco**. Se um banco for adicionado, a `DATABASE_URL` seguiria o mesmo padrão (variável de ambiente).
 
 ## Arquitetura
 

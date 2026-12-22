@@ -16,7 +16,7 @@ API REST em **Node.js + Express 5** que integra os conceitos do semestre: **CRUD
 
 ## Stack
 
-Node.js 20+ · Express 5 · **Zod** (validação) · **bcryptjs** (hash de senha) · **jsonwebtoken** (JWT) · **swagger-ui-express** (OpenAPI 3) · **Helmet** + **express-rate-limit** (segurança) · testes com `node:test` e **Newman** (coleção Postman).
+Node.js 20+ (testes: 22.19+) · Express 5 · **Zod** (validação) · **bcryptjs** (hash de senha) · **jsonwebtoken** (JWT) · **swagger-ui-express** (OpenAPI 3) · **Helmet** + **express-rate-limit** (segurança) · testes com `node:test` e **Newman** (coleção Postman).
 
 ## Como rodar localmente
 
